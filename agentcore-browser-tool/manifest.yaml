@@ -1,0 +1,44 @@
+version: 0.0.1
+type: plugin
+author: wanglx
+name: agentcore-browser-tool
+label:
+  en_US: AgentCore Browser Tool
+  ja_JP: AgentCore ブラウザツール
+  zh_Hans: AgentCore 浏览器工具
+  pt_BR: Ferramenta de Navegador AgentCore
+description:
+  en_US: AWS Bedrock AgentCore Browser tool for web browsing, content extraction, search, screenshots, and form interactions
+  ja_JP: ウェブブラウジング、コンテンツ抽出、検索、スクリーンショット、フォーム操作のためのAWS Bedrock AgentCoreブラウザツール
+  zh_Hans: AWS Bedrock AgentCore 浏览器工具，用于网页浏览、内容提取、搜索、截图和表单交互
+  pt_BR: Ferramenta de navegador AWS Bedrock AgentCore para navegação web, extração de conteúdo, pesquisa, capturas de tela e interações de formulário
+icon: icon.svg
+icon_dark: icon-dark.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    endpoint:
+      enabled: true
+    app:
+      enabled: true
+    storage:
+      enabled: true
+      size: 1048576
+plugins:
+  tools:
+    - provider/agentcore-browser-tool.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2025-09-18T13:42:29.567887+08:00
+privacy: PRIVACY.md
+verified: false
